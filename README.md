@@ -56,15 +56,11 @@ uv run --frozen verificar_agente.py
 
 Uso el modelo Haiku y fijo un presupuesto de `0.50 USD` para la ejecución. El comando muestra la conexión, la llamada, sus argumentos, el resultado y la respuesta del agente. Solo muestro `VERIFICADO` si detecto la llamada y su resultado correcto. Cada repetición vuelve a utilizar la API y reemplaza las evidencias de la ejecución anterior.
 
-## Captura de pantalla pendiente
+## Captura de la comprobación
 
-He verificado el uso real de la herramienta, pero todavía me falta añadir la imagen solicitada. Para obtenerla sin repetir la llamada ni gastar créditos, muestro la salida que he guardado:
+He incluido en `evidencias/captura-agente.png` una captura de la terminal con el registro guardado de la ejecución real. En ella muestro el servidor conectado, la llamada a `consultar_pedido` con el número `1234`, el resultado de la herramienta y la respuesta de Claude Code.
 
-```bash
-cat evidencias/verificacion-agente.txt
-```
-
-Amplío la ventana para que se vean el servidor conectado, la tool, su entrada, el resultado y la respuesta del agente. Capturo la ventana con `Mayús + Cmd + 4` y la barra espaciadora, y guardo la imagen en `evidencias/captura-agente.png`. Esta captura corresponde al registro guardado de la ejecución real. Si necesito mostrar la ejecución en directo, repito `uv run --frozen verificar_agente.py` y capturo su salida.
+![Mi comprobación de Claude Code usando la herramienta MCP](evidencias/captura-agente.png)
 
 ## Pruebas adicionales
 
@@ -72,4 +68,4 @@ Con `uv run --frozen python -m unittest -v` compruebo los errores de fichero aus
 
 ## Qué entrego
 
-Entrego esta carpeta con el código, la configuración, los datos de demostración, el fichero de versiones y las evidencias. Excluyo `.venv`, cachés y credenciales. Antes de dar por cerrada la entrega, añado la captura pendiente del agente usando la tool.
+Entrego esta carpeta con el código, la configuración, los datos de demostración, el fichero de versiones y las evidencias. Excluyo `.venv`, cachés y credenciales. Incluyo la captura de la comprobación del agente usando la tool.
