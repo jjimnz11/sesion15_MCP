@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pedidos-locales": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--frozen", "server.py"]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+SESIÓN 15 | Claude Code + MCP por STDIO
+
+Mi petición: Usa la herramienta consultar_pedido del servidor pedidos-locales para consultar el pedido 1234. Dime en español su estado, transportista, entrega estimada e importe. Indica que son datos de demostración.
+
+Servidor: pedidos-locales | Estado: connected
+
+Tool: mcp__pedidos-locales__consultar_pedido
+Entrada: {"numero": "1234"}
+Resultado: [{"type": "text", "text": "{\n  \"numero\": \"1234\",\n  \"estado\": \"enviado\",\n  \"transportista\": \"SEUR\",\n  \"entrega_estimada\": \"2026-12-22\",\n  \"importe_eur\": 49.9,\n  \"origen\": \"datos locales de demostración\"\n}"}]
+
+Claude Code: Estos son **datos de demostración**. Los datos del pedido 1234 son:
+
+- **Estado:** enviado
+- **Transportista:** SEUR
+- **Entrega estimada:** 22 de diciembre de 2026
+- **Importe:** 49,90 €
+
+La entrega estimada ya ha pasado (hoy es 26 de diciembre de 2026) y el pedido sigue figurando como "enviado", así que podría haber un retraso o el estado no estar actualizado.
+
+VERIFICADO: Claude Code ha llamado a la tool y recibido su resultado.
+Puedo capturar esta terminal y guardar la imagen en evidencias/captura-agente.png.

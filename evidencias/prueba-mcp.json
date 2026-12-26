@@ -1,0 +1,253 @@
+[
+  {
+    "method": "initialize",
+    "result": {
+      "meta": null,
+      "protocolVersion": "2025-11-25",
+      "capabilities": {
+        "experimental": {},
+        "logging": null,
+        "prompts": {
+          "listChanged": false
+        },
+        "resources": {
+          "subscribe": false,
+          "listChanged": false
+        },
+        "tools": {
+          "listChanged": false
+        },
+        "completions": null,
+        "tasks": null
+      },
+      "serverInfo": {
+        "name": "pedidos-locales",
+        "title": null,
+        "version": "1.30.0",
+        "websiteUrl": null,
+        "icons": null
+      },
+      "instructions": null
+    }
+  },
+  {
+    "method": "tools/list",
+    "result": {
+      "meta": null,
+      "nextCursor": null,
+      "tools": [
+        {
+          "name": "consultar_pedido",
+          "title": null,
+          "description": "Consulta un pedido en el fichero local de datos de demostración.\n\nArgs:\n    numero: Identificador de cuatro cifras ASCII, por ejemplo '1234'.\n        Acepto espacios en los extremos y un único prefijo '#'.\n\nReturns:\n    Número, estado, transportista, entrega estimada e importe en euros.\n    No consulto envíos reales ni modifico ficheros. Si el pedido no\n    existe o el fichero no está disponible, comunico un error descriptivo.\n",
+          "inputSchema": {
+            "properties": {
+              "numero": {
+                "title": "Numero",
+                "type": "string"
+              }
+            },
+            "required": [
+              "numero"
+            ],
+            "title": "consultar_pedidoArguments",
+            "type": "object"
+          },
+          "outputSchema": null,
+          "icons": null,
+          "annotations": null,
+          "meta": null,
+          "execution": null
+        }
+      ]
+    }
+  },
+  {
+    "method": "tools/call",
+    "arguments": {
+      "numero": "1234"
+    },
+    "result": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"numero\": \"1234\",\n  \"estado\": \"enviado\",\n  \"transportista\": \"SEUR\",\n  \"entrega_estimada\": \"2026-12-22\",\n  \"importe_eur\": 49.9,\n  \"origen\": \"datos locales de demostración\"\n}",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "method": "tools/call",
+    "arguments": {
+      "numero": " #5678 "
+    },
+    "result": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"numero\": \"5678\",\n  \"estado\": \"en preparación\",\n  \"transportista\": \"pendiente de asignar\",\n  \"entrega_estimada\": \"2026-12-24\",\n  \"importe_eur\": 120.0,\n  \"origen\": \"datos locales de demostración\"\n}",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "method": "tools/call",
+    "arguments": {
+      "numero": "9999"
+    },
+    "result": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "Error executing tool consultar_pedido: No existe el pedido 9999 en los datos de demostración.",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": null,
+      "isError": true
+    }
+  },
+  {
+    "method": "tools/call",
+    "arguments": {
+      "numero": "12"
+    },
+    "result": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "Error executing tool consultar_pedido: El número debe tener cuatro cifras, por ejemplo 1234 o #1234.",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": null,
+      "isError": true
+    }
+  },
+  {
+    "method": "tools/call",
+    "arguments": {
+      "numero": "../1234"
+    },
+    "result": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "Error executing tool consultar_pedido: El número debe tener cuatro cifras, por ejemplo 1234 o #1234.",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": null,
+      "isError": true
+    }
+  },
+  {
+    "method": "tools/call",
+    "arguments": {
+      "numero": "１２３４"
+    },
+    "result": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "Error executing tool consultar_pedido: El número debe tener cuatro cifras, por ejemplo 1234 o #1234.",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": null,
+      "isError": true
+    }
+  },
+  {
+    "method": "tools/call",
+    "arguments": {
+      "numero": "##1234"
+    },
+    "result": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "Error executing tool consultar_pedido: El número debe tener cuatro cifras, por ejemplo 1234 o #1234.",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": null,
+      "isError": true
+    }
+  },
+  {
+    "method": "tools/call",
+    "arguments": {
+      "numero": ""
+    },
+    "result": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "Error executing tool consultar_pedido: El número debe tener cuatro cifras, por ejemplo 1234 o #1234.",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": null,
+      "isError": true
+    }
+  },
+  {
+    "method": "tools/call",
+    "arguments": {
+      "numero": 1234
+    },
+    "result": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "Error executing tool consultar_pedido: 1 validation error for consultar_pedidoArguments\nnumero\n  Input should be a valid string [type=string_type, input_value=1234, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": null,
+      "isError": true
+    }
+  },
+  {
+    "method": "tools/call",
+    "arguments": {},
+    "result": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "Error executing tool consultar_pedido: 1 validation error for consultar_pedidoArguments\nnumero\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": null,
+      "isError": true
+    }
+  }
+]

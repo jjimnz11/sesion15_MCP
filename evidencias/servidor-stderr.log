@@ -1,0 +1,14 @@
+[pedidos-mcp] INFO Inicio el servidor por STDIO
+[pedidos-mcp] INFO Processing request of type ListToolsRequest
+[pedidos-mcp] INFO Processing request of type CallToolRequest
+[pedidos-mcp] INFO Consulta completada: pedido 1234
+[pedidos-mcp] INFO Processing request of type CallToolRequest
+[pedidos-mcp] INFO Consulta completada: pedido 5678
+[pedidos-mcp] INFO Processing request of type CallToolRequest
+[pedidos-mcp] INFO Processing request of type CallToolRequest
+[pedidos-mcp] INFO Processing request of type CallToolRequest
+[pedidos-mcp] INFO Processing request of type CallToolRequest
+[pedidos-mcp] INFO Processing request of type CallToolRequest
+[pedidos-mcp] INFO Processing request of type CallToolRequest
+[pedidos-mcp] INFO Processing request of type CallToolRequest
+[pedidos-mcp] INFO Processing request of type CallToolRequest

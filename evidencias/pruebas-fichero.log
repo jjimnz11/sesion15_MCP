@@ -1,0 +1,12 @@
+test_contenido_invalido (test_server.ErroresDeDatos.test_contenido_invalido) ... [pedidos-mcp] ERROR No puedo leer los datos del pedido: JSONDecodeError
+[pedidos-mcp] ERROR No puedo leer los datos del pedido: ValueError
+[pedidos-mcp] ERROR No puedo leer los datos del pedido: ValidationError
+[pedidos-mcp] ERROR No puedo leer los datos del pedido: ValidationError
+ok
+test_fichero_ausente (test_server.ErroresDeDatos.test_fichero_ausente) ... [pedidos-mcp] ERROR No puedo leer los datos del pedido: FileNotFoundError
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+OK
